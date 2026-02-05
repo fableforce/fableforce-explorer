@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Fableforce Explorer",
+  "version": "0.2.0",
+  "description": "Overlay inspector that extracts DOM data for AI coding agents.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "permissions": ["activeTab", "storage", "tabs", "clipboardWrite", "downloads"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Toggle Fableforce Explorer",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": { "default": "Alt+Shift+F" },
+      "description": "Toggle Fableforce overlay"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*", "fonts/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

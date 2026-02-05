@@ -1,0 +1,70 @@
+{
+  "manifest_version": 2,
+  "name": "Fableforce Explorer",
+  "description": "Overlay inspector that extracts DOM data for AI coding agents.",
+  "version": "0.2.0",
+  "icons": {
+    "16": "icon/16.png",
+    "32": "icon/32.png",
+    "48": "icon/48.png",
+    "96": "icon/96.png",
+    "128": "icon/128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs",
+    "clipboardWrite",
+    "downloads",
+    "http://localhost/*",
+    "<all_urls>"
+  ],
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Toggle Fableforce overlay"
+    },
+    "wxt:reload-extension": {
+      "description": "Reload the extension during development",
+      "suggested_key": {
+        "default": "Alt+R"
+      }
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "explorer@fableforce.co",
+      "strict_min_version": "109.0"
+    }
+  },
+  "web_accessible_resources": [
+    "icons/*",
+    "fonts/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content-scripts/content.js"
+      ]
+    }
+  ],
+  "content_security_policy": "script-src 'self' http://localhost:3000; object-src 'self';",
+  "browser_action": {
+    "default_title": "Toggle Fableforce Explorer",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  }
+}
